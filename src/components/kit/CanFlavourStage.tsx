@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import ModelStage from "@/components/kit/ModelStage";
+import BathLoofah from "@/components/models/BathLoofah";
 import { introSignal } from "./introSignal";
 import { useWebildHold } from "./webildReady";
 
@@ -14,5 +16,5 @@ export default function CanFlavourStage() {
     release();
   }, [release]);
 
-  return null;
+  return <ModelStage model={<BathLoofah />} size={2.5} autoRotate={8} float={1} />;
 }

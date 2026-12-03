@@ -13,25 +13,25 @@ export default function HomePage() {
     <>
       <CanFlavourStage />
 
-      <LoaderScribbleUnwind logoAlt="RuffleScrub" />
+      <LoaderScribbleUnwind logoAlt="RuffleScrub 2-in-1 Loofah" />
 
-      <div id="hero" data-webild-section="HeroCanStage" data-webild-section-id="HeroCanStage-1" data-section="hero" className="contents" data-scene>
+      <div id="hero" data-webild-section="HeroCanStage" data-webild-section-id="HeroCanStage-1" data-section="hero" data-model='[{"x":0.36,"y":0,"scale":0.95,"ry":-15}]' className="contents" data-scene>
         <HeroCanStage
-          title="Rich Lather."
-          titleSecond="Zero Waste."
+          title="2-in-1 Lather."
+          titleSecond="Full Back Scrubber."
           heroImageSrc="https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg"
-          heroImageAlt="Soft ruffled soap saver pouches in matcha green, lavender, and cream"
+          heroImageAlt="2-In-1 Bath Ball Towel Loofah in soft pastel mesh with dual handles"
           card={{
-            name: "Pastel Set 4-Pack",
-            pack: "4 Pouches",
-            price: "$18.99",
-            imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg?_wi=6",
-            imageAlt: "Pastel ruffled soap saver pouches in wire basket",
+            name: "Matcha 2-in-1 Towel Loofah",
+            pack: "1 Towel Loofah",
+            price: "$9.99",
+            imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg?_wi=6",
+            imageAlt: "Matcha green 2-in-1 bath ball towel loofah with woven back scrubber handles",
             href: "#products",
           }}
           cardButtonText="Shop Now"
           offer={{
-            text: "Join RuffleScrub Club & save 15% on your first set",
+            text: "Join RuffleScrub Club & save 15% on your first 2-in-1 Towel Loofah",
             closeText: "Close",
             placeholder: "YOUR EMAIL ADDRESS",
             buttonText: "Submit",
@@ -39,97 +39,97 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="flavours" data-webild-section="ProductFlavourSlider" data-webild-section-id="ProductFlavourSlider-1" data-section="product" data-scene>
+      <div id="flavours" data-webild-section="ProductFlavourSlider" data-webild-section-id="ProductFlavourSlider-1" data-section="product" data-model='[{"x":-0.34,"y":0,"scale":0.9,"ry":35}]' data-scene>
         <ProductFlavourSlider
           items={[
             {
-              title: "Matcha Green",
-              pack: "1 Pouch",
-              price: "$6.99",
+              title: "Matcha Mint",
+              pack: "1 Towel Loofah",
+              price: "$9.99",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg?_wi=6",
-              imageAlt: "Hand placing soap bar inside Matcha Green ruffled pouch",
+              imageAlt: "Matcha Mint 2-in-1 Bath Ball Towel Loofah with back scrubber handles",
               color: "#688b72",
               href: "#products",
             },
             {
               title: "Lavender Bloom",
-              pack: "1 Pouch",
-              price: "$6.99",
+              pack: "1 Towel Loofah",
+              price: "$9.99",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg?_wi=10",
-              imageAlt: "Lavender Bloom ruffled soap saver pouch",
+              imageAlt: "Lavender Bloom 2-in-1 Bath Ball Towel Loofah back scrubber",
               color: "#9e7f8e",
               href: "#products",
             },
             {
               title: "Vanilla Cream",
-              pack: "1 Pouch",
-              price: "$6.99",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg?_wi=11",
-              imageAlt: "Vanilla Cream soft mesh bath pouch",
+              pack: "1 Towel Loofah",
+              price: "$9.99",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg?_wi=6",
+              imageAlt: "Vanilla Cream 2-in-1 Bath Ball Towel Loofah set",
               color: "#a89f91",
               href: "#products",
             },
           ]}
-          label="Exfoliating Soap Pouches"
+          label="2-In-1 Bath Ball Towel Loofah"
           logoAlt="RuffleScrub"
-          taglineLines={["3D Ruffled Mesh", "Soap Saver Pouch"]}
+          taglineLines={["2-In-1 Bath Ball", "Towel Loofah"]}
           details={[
             {
-              title: "Rich Foam Lather",
-              description: "Double-layered 3D mesh generates thick, velvety foam with minimal soap.",
+              title: "Rich Mesh Pouf & Towel",
+              description: "Combines a dense center loofah ball for rich foam with an extended back-scrubbing towel strap.",
             },
             {
-              title: "Drawstring Hang-Dry",
-              description: "Hangs in your shower to keep soap clean, dry, and lasting twice as long.",
+              title: "Dual Woven Handles",
+              description: "Comfortable loop handles give full leverage to cleanse and exfoliate your entire back with ease.",
             },
           ]}
           buttonText="Shop Now"
         />
       </div>
 
-      <div id="products" data-webild-section="ProductCardCarousel" data-webild-section-id="ProductCardCarousel-1" data-section="products">
+      <div id="products" data-webild-section="ProductCardCarousel" data-webild-section-id="ProductCardCarousel-1" data-section="products" data-model='[{"x":0.35,"y":0,"scale":0.85,"ry":80}]'>
         <ProductCardCarousel
-          label="Bath Essentials"
-          title="Soft on skin, tough on dry patches. Pick your daily pouch shade."
+          label="Shower Essentials"
+          title="Fluffy loofah ball meets full back scrubber towel. Pick your favourite shade."
           items={[
             {
-              title: "Matcha Green Pouch",
-              size: "Standard Fit",
-              price: "$6.99",
+              title: "Matcha Mint 2-in-1 Towel Loofah",
+              size: "Standard 32-inch Strap",
+              price: "$9.99",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg?_wi=7",
-              imageAlt: "Hand inserting soap bar into Matcha Green ruffled pouch",
-              hoverImageSrc: "photo://soft green bath loofah mesh scrubber in clean shower",
-              hoverImageAlt: "Matcha green ruffled pouch in shower",
+              imageAlt: "Matcha Mint 2-in-1 Bath Ball Towel Loofah",
+              hoverImageSrc: "photo://pastel green bath loofah towel back scrubber in clean shower",
+              hoverImageAlt: "Matcha green towel loofah back scrubber in shower",
               href: "#products",
             },
             {
-              title: "Lavender Bloom Pouch",
-              size: "Standard Fit",
-              price: "$6.99",
+              title: "Lavender Bloom 2-in-1 Towel Loofah",
+              size: "Standard 32-inch Strap",
+              price: "$9.99",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg?_wi=12",
-              imageAlt: "Lavender Purple ruffled bath mesh pouch",
-              hoverImageSrc: "photo://lavender bath loofah mesh scrubber in bathroom",
-              hoverImageAlt: "Lavender loofah pouch",
+              imageAlt: "Lavender Bloom 2-in-1 Bath Ball Towel Loofah",
+              hoverImageSrc: "photo://lavender bath loofah towel back scrubber in bathroom",
+              hoverImageAlt: "Lavender towel loofah scrubber",
               href: "#products",
             },
             {
-              title: "Vanilla Cream Pouch",
-              size: "Standard Fit",
-              price: "$6.99",
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg?_wi=13",
-              imageAlt: "Vanilla Cream soft ruffled bath scrubber",
-              hoverImageSrc: "photo://cream bath loofah pouch product display",
-              hoverImageAlt: "Vanilla cream loofah pouch",
-              href: "#products",
-            },
-            {
-              title: "Pastel 4-Piece Set",
-              size: "4 Pouches",
-              price: "$18.99",
+              title: "Vanilla Cream 2-in-1 Towel Loofah",
+              size: "Standard 32-inch Strap",
+              price: "$9.99",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg?_wi=7",
-              imageAlt: "Pastel soap saver pouches in wire basket",
+              imageAlt: "Vanilla Cream 2-in-1 Bath Ball Towel Loofah",
+              hoverImageSrc: "photo://cream bath loofah towel scrubber product display",
+              hoverImageAlt: "Vanilla cream towel loofah",
+              href: "#products",
+            },
+            {
+              title: "Pastel 3-Piece 2-in-1 Towel Loofah Set",
+              size: "3 Towel Loofahs",
+              price: "$24.99",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg?_wi=8",
+              imageAlt: "Pastel 3-piece 2-in-1 bath ball towel loofah set in basket",
               hoverImageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg",
-              hoverImageAlt: "Ruffled soap saver pouches flat lay",
+              hoverImageAlt: "Pastel towel loofah set flat lay",
               tag: "Best Seller",
               href: "#products",
             },
@@ -139,90 +139,90 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="features" data-webild-section="FeaturesPourStage" data-webild-section-id="FeaturesPourStage-1" data-section="features" data-scene>
+      <div id="features" data-webild-section="FeaturesPourStage" data-webild-section-id="FeaturesPourStage-1" data-section="features" data-model='[{"x":-0.35,"y":0,"scale":0.9,"ry":140}]' data-scene>
         <FeaturesPourStage
-          title="Gentle Exfoliation."
-          titleSecond="Luxurious Lather."
+          title="Full-Body Scrub."
+          titleSecond="Effortless Reach."
           primaryButton={{
-            text: "Shop All Pouches",
+            text: "Shop 2-in-1 Loofahs",
             href: "#products",
           }}
           imageSrc="https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg?_wi=8"
-          imageAlt="Hand inserting bar soap into matcha green ruffled soap saver pouch"
+          imageAlt="Matcha mint 2-in-1 bath ball towel loofah with dual back scrubber handles"
           items={[
             {
-              title: "3D Ruffled Mesh Texture",
-              description: "Multi-layered soft ruffles create thick, cloud-like foam with minimal soap friction.",
+              title: "2-in-1 Dual Action Design",
+              description: "Combines a plush center loofah ball for dense lather with an extended mesh towel strap for back scrubbing.",
             },
             {
-              title: "Zero-Waste Soap Saver",
-              description: "Holds full bar soaps or gathers small leftover soap slivers so no soap ever gets wasted.",
+              title: "Ergonomic Dual Loop Handles",
+              description: "Strong woven end handles provide full reach and leverage across your back, shoulders, and feet.",
             },
             {
-              title: "Fast-Drying & Hygienic",
-              description: "High-airflow mesh design allows quick draining and drying to prevent soap mush.",
+              title: "Gentle Exfoliating Mesh",
+              description: "Multi-layered 3D mesh gently buffs away dead skin cells while generating rich, velvety foam.",
             },
             {
-              title: "Soft Drawstring Design",
-              description: "Convenient loop to cinch soap tight and hang on shower hooks for a clean bath setup.",
+              title: "Fast-Draining & Hygienic",
+              description: "High-airflow mesh design drains rapidly when hung, preventing shower soap mush and mildew.",
             },
           ]}
         />
       </div>
 
-      <div id="testimonial" data-webild-section="TestimonialStickyPhotos" data-webild-section-id="TestimonialStickyPhotos-1" data-section="testimonial">
+      <div id="testimonial" data-webild-section="TestimonialStickyPhotos" data-webild-section-id="TestimonialStickyPhotos-1" data-section="testimonial" data-model='[{"opacity":0}]'>
         <TestimonialStickyPhotos
-          stickyTitle="Bath Rituals"
-          title="Loved in the shower."
+          stickyTitle="Shower Rituals"
+          title="Loved in every shower."
           items={[
             {
               name: "Lexie D.",
-              quote: "I used to waste so many tiny soap slivers. This pouch turns every single piece into amazing rich lather!",
+              quote: "The 2-in-1 design is genius! I can scrub my back easily with the towel strap and use the bath ball for rich lather.",
               role: "Los Angeles, CA",
               imageSrc: "https://img.b2bpic.net/free-photo/blonde-woman-looking-coffee-cup-dark-background-high-quality-photo_114579-52806.jpg",
-              imageAlt: "Blonde woman looking at coffee cup on dark background. High quality photo",
+              imageAlt: "Customer Lexie reviewing 2-in-1 towel loofah",
               backgroundSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg",
             },
             {
               name: "Peter C.",
-              quote: "The ruffles make so much foam with my bar soap! Plus hanging it in the shower keeps my soap dry and lasting longer.",
+              quote: "The dual handles make reaching my upper back so easy. Produces huge amounts of foam with very little body wash.",
               role: "San Francisco, CA",
               imageSrc: "https://img.b2bpic.net/free-photo/funny-beautiful-boy-shows-bottle_8353-10115.jpg",
-              imageAlt: "Funny beautiful boy shows a bottle",
+              imageAlt: "Customer Peter reviewing 2-in-1 towel loofah",
               backgroundSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg",
             },
             {
               name: "Jordan W.",
-              quote: "Bought the 4-pack set for our family. Gorgeous pastel colors and super soft on sensitive skin.",
+              quote: "Got the 3-piece pastel set for the family. Soft on sensitive skin and dries so quickly when hung in the shower.",
               role: "New York, NY",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-logo-white.png",
-              imageAlt: "woman smiling in luxury bathroom with bath product",
+              imageSrc: "photo://smiling woman in bathroom with bath loofah",
+              imageAlt: "Woman smiling with bath loofah in bathroom",
               backgroundSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg",
             },
           ]}
           products={[
             {
-              name: "Matcha Green Pouch",
-              pack: "1 Pouch",
-              price: "$6.99",
+              name: "Matcha Mint 2-in-1 Towel Loofah",
+              pack: "1 Towel Loofah",
+              price: "$9.99",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg?_wi=9",
-              imageAlt: "Matcha green soap saver pouch",
+              imageAlt: "Matcha Mint 2-in-1 Towel Loofah",
               href: "#products",
             },
             {
-              name: "Lavender Bloom Pouch",
-              pack: "1 Pouch",
-              price: "$6.99",
+              name: "Lavender Bloom 2-in-1 Towel Loofah",
+              pack: "1 Towel Loofah",
+              price: "$9.99",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg?_wi=14",
-              imageAlt: "Lavender bloom soap saver pouch",
+              imageAlt: "Lavender Bloom 2-in-1 Towel Loofah",
               href: "#products",
             },
             {
-              name: "Pastel 4-Piece Set",
-              pack: "4 Pouches",
-              price: "$18.99",
+              name: "Pastel 3-Piece Towel Loofah Set",
+              pack: "3 Towel Loofahs",
+              price: "$24.99",
               imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg?_wi=8",
-              imageAlt: "Pastel 4-piece soap saver set",
+              imageAlt: "Pastel 3-piece 2-in-1 towel loofah set",
               href: "#products",
             },
           ]}
@@ -230,7 +230,7 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="faq" data-webild-section="FaqLineAccordion" data-webild-section-id="FaqLineAccordion-1" data-section="faq">
+      <div id="faq" data-webild-section="FaqLineAccordion" data-webild-section-id="FaqLineAccordion-1" data-section="faq" data-model='[{"opacity":0}]'>
         <FaqLineAccordion
           title="Got questions?"
           primaryButton={{
@@ -239,37 +239,33 @@ export default function HomePage() {
           }}
           items={[
             {
-              title: "How do I use the RuffleScrub Soap Saver Pouch?",
-              description: "Place your favorite bar of soap inside the pouch, cinch the drawstring using the wooden toggle, wet with warm water, and gently massage between hands for instant rich foam lather.",
+              title: "What makes the 2-in-1 Bath Ball Towel Loofah different from regular loofahs?",
+              description: "It combines a thick center mesh bath ball for targeted lathering with an extended 32-inch towel strap and woven handles so you can scrub your entire back comfortably without straining.",
             },
             {
-              title: "Can I put small leftover soap slivers inside?",
-              description: "Yes! RuffleScrub is designed to gather all small leftover soap pieces that are usually hard to hold, turning them into a rich lathering experience with zero waste.",
-            },
-            {
-              title: "How do I wash and maintain the pouch?",
-              description: "After showering, rinse off any remaining lather and hang the pouch by its drawstring in a dry, well-ventilated area so it dries quickly between uses.",
-            },
-            {
-              title: "What size soap bars fit in the pouch?",
-              description: "Our flexible 3D ruffled mesh stretches easily to accommodate all standard rectangular, oval, and handmade artisan bar soaps up to 4 inches.",
+              title: "How do I use the 2-in-1 Bath Ball Towel Loofah?",
+              description: "Wet the loofah, apply your favourite body wash or bar soap, lather between hands, and hold the dual woven handles to gently scrub your back, shoulders, and legs.",
             },
             {
               title: "Is the mesh gentle on sensitive skin?",
-              description: "Yes, our multi-layered nylon mesh is ultra-soft and engineered for gentle daily exfoliation without scratching or skin irritation.",
+              description: "Yes, our multi-layered nylon mesh is engineered for soft daily exfoliation that effectively removes dry skin cells without scratching.",
             },
             {
-              title: "How long does a pouch last?",
-              description: "With normal daily use and proper hang-drying, each pouch is durable, mold-resistant, and reusable for 6 to 12 months.",
+              title: "How do I dry and care for the towel loofah?",
+              description: "After showering, rinse off all soap foam and hang it by its loop handles in a dry, ventilated shower area. The high-airflow mesh dries quickly to maintain hygiene.",
+            },
+            {
+              title: "How long does each 2-in-1 towel loofah last?",
+              description: "With regular daily use and proper hanging, each durable 2-in-1 towel loofah lasts 6 to 12 months.",
             },
           ]}
         />
       </div>
 
-      <div id="contact" data-webild-section="ContactEmailLine" data-webild-section-id="ContactEmailLine-1" data-section="contact">
+      <div id="contact" data-webild-section="ContactEmailLine" data-webild-section-id="ContactEmailLine-1" data-section="contact" data-model='[{"x":0.35,"y":0,"scale":0.8,"ry":200}]'>
         <ContactEmailLine
           title="Join the Lather Club"
-          description="Get 15% off your first order plus exclusive pastel color drop updates."
+          description="Get 15% off your first 2-in-1 Bath Ball Towel Loofah order plus exclusive pastel drop updates."
           placeholder="YOUR EMAIL ADDRESS"
           buttonText="Submit"
           successText="Welcome! Check your email for your 15% off code."
