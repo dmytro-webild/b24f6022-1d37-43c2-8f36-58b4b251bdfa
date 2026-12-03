@@ -89,9 +89,9 @@ export default function TestimonialStickyPhotos({
     { name: "Jordan W.", quote: "Bought the 4-pack set for our family. Gorgeous pastel colors and super soft on sensitive skin.", role: "New York, NY", imageSrc: "https://img.b2bpic.net/free-photo/closeup-pretty-sporty-girl-drinking-by-city-river_1262-6036.jpg", imageAlt: "Closeup of Pretty Sporty Girl Drinking by City River", backgroundSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg" },
   ],
   products = [
-    { name: "Matcha Green Pouch", pack: "1 Pouch", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg", imageAlt: "Matcha green soap saver pouch", href: "#products" },
-    { name: "Lavender Bloom Pouch", pack: "1 Pouch", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg", imageAlt: "Lavender bloom soap saver pouch", href: "#products" },
-    { name: "Pastel 4-Piece Set", pack: "4 Pouches", price: "$18.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg", imageAlt: "Pastel 4-piece soap saver set", href: "#products" },
+    { name: "Matcha Green Pouch", pack: "1 Pouch", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg?_wi=5", imageAlt: "Matcha green soap saver pouch", href: "#products" },
+    { name: "Lavender Bloom Pouch", pack: "1 Pouch", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg?_wi=9", imageAlt: "Lavender bloom soap saver pouch", href: "#products" },
+    { name: "Pastel 4-Piece Set", pack: "4 Pouches", price: "$18.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg?_wi=5", imageAlt: "Pastel 4-piece soap saver set", href: "#products" },
   ],
   productButtonText = "Shop Now",
   ariaLabel = "Testimonials",
