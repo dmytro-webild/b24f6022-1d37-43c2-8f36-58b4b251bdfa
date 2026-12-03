@@ -24,7 +24,6 @@ type NavbarCartWordmarkProps = {
 type Ease = [number, number, number, number];
 const NAV: Ease = [0.569, 0.006, 0.072, 0.993];
 const POWER1_IN: Ease = [0.55, 0.085, 0.68, 0.53];
-const MEDIA = "https://storage.googleapis.com/webild/default/templates/prebiotic-soda";
 
 const panelVariants: Variants = {
   open: { height: "auto", opacity: 1, transition: { duration: 0.5, ease: NAV } },
@@ -58,22 +57,22 @@ function NavText({ children }: { children: string }) {
 }
 
 export default function NavbarCartWordmark({
-  brand = "Weeby",
-  logoSrc = `${MEDIA}/img/weeby-logo-white.png`,
-  homeHref = "#",
+  brand = "RuffleScrub",
+  logoSrc = "",
+  homeHref = "#hero",
   shopItem = { name: "Shop", href: "#products" },
   products = [
-    { name: "Red Berry", description: "Raspberry, red berry and blueberry in one juicy, fizzy sip. 5g sugar, 2g prebiotic fiber and a splash of apple cider vinegar.", price: "$45.99", imageSrc: `${MEDIA}/img/weeby-berry-card.webp`, imageAlt: "Can of Red Berry soda", href: "#products" },
-    { name: "Guava Kiwi", description: "Pink guava and ripe kiwi in a sunny, tropical fizz. Lightly sweet, gut-friendly, vacation in a can.", price: "$45.99", imageSrc: `${MEDIA}/img/weeby-guava-card.webp`, imageAlt: "Can of Guava Kiwi soda", href: "#products" },
-    { name: "Lemon Lime", description: "Zesty lemon meets bright lime for the crispest sip in the fridge. Tart, sparkly and seriously refreshing.", price: "$45.99", imageSrc: `${MEDIA}/img/weeby-lemon-card.webp`, imageAlt: "Can of Lemon Lime soda", href: "#products" },
-    { name: "Variety Pack", description: "All three flavours: 4 cans each of Red Berry, Guava Kiwi and Lemon Lime. One box, every mood covered.", price: "$47.99", imageSrc: `${MEDIA}/img/weeby-variety-card.webp`, imageAlt: "Variety pack box", href: "#products", tag: "Best Seller" },
+    { name: "Matcha Green Pouch", description: "Ultra-soft 3D mesh loofah pouch in Matcha Green. Holds bar soap securely for maximum rich lather.", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg", imageAlt: "Matcha Green soap saver pouch", href: "#products" },
+    { name: "Lavender Bloom Pouch", description: "Soft pastel purple ruffled soap saver pouch with adjustable wood-bead drawstring loop.", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg", imageAlt: "Lavender Bloom soap saver pouch", href: "#products" },
+    { name: "Vanilla Cream Pouch", description: "Aesthetic cream ivory bath mesh pouch for gentle daily skin exfoliation.", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg", imageAlt: "Vanilla Cream soap saver pouch", href: "#products" },
+    { name: "Pastel 4-Piece Set", description: "Complete bath set with 4 soft pastel ruffled pouches (Matcha, Lavender, Vanilla, Rose).", price: "$18.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg", imageAlt: "Pastel 4-piece soap saver set", href: "#products", tag: "Best Seller" },
   ],
   shopButton = { text: "All products", href: "#products" },
-  navItems = [{ name: "For Teams", href: "#contact" }],
+  navItems = [{ name: "Benefits", href: "#features" }, { name: "FAQ", href: "#faq" }],
   accountItem = { name: "Account", href: "#" },
   cartText = "Cart",
   cartCount = 0,
-  cartHref = "#",
+  cartHref = "#products",
 }: NavbarCartWordmarkProps) {
   const reduce = useReducedMotion();
   const navRef = useRef<HTMLElement>(null);

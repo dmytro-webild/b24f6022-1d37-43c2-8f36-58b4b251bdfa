@@ -14,7 +14,6 @@ const EXPO_OUT: Ease = [0.19, 1, 0.22, 1];
 const HERO: Ease = [0.616, 0.007, 0.132, 1.002];
 const POWER2_IN: Ease = [0.55, 0.055, 0.675, 0.19];
 const POWER2_IN_OUT: Ease = [0.455, 0.03, 0.515, 0.955];
-const MEDIA = "https://storage.googleapis.com/webild/default/templates/prebiotic-soda";
 const smooth = (t: number) => {
   const x = Math.min(1, Math.max(0, t));
   return x * x * (3 - 2 * x);
@@ -82,19 +81,19 @@ function UnmaskTitle({ text }: { text: string }) {
 }
 
 export default function TestimonialStickyPhotos({
-  stickyTitle = "Good Gut Soda",
-  title = "They can confirm.",
+  stickyTitle = "Bath Rituals",
+  title = "Loved in the shower.",
   items = [
-    { name: "Lexie D.", quote: "I love that it's only 5g of sugar. Tastes like a treat, feels like a good decision.", role: "Lawyer, Los Angeles", imageSrc: `${MEDIA}/img/weeby-testimonial-h1.webp`, imageAlt: "Lexie holding a can", backgroundSrc: `${MEDIA}/img/weeby-testimonial-bg3.webp` },
-    { name: "Peter C.", quote: "Weeby is the only soda I don't feel weird about cracking open at 3pm.", role: "VP Sales, San Francisco", imageSrc: `${MEDIA}/img/weeby-testimonial-h2.webp`, imageAlt: "Peter holding a can", backgroundSrc: `${MEDIA}/img/weeby-testimonial-bg2.webp` },
-    { name: "Jordan W.", quote: "Weeby is basically a personality trait at our office now. The fridge never stays stocked for long.", role: "Founder, New York", imageSrc: `${MEDIA}/img/weeby-testimonial-h3.webp`, imageAlt: "Jordan holding a can", backgroundSrc: `${MEDIA}/img/weeby-testimonial-bg1.webp` },
+    { name: "Lexie D.", quote: "I used to waste so many tiny soap slivers. This pouch turns every single piece into amazing rich lather!", role: "Los Angeles, CA", imageSrc: "https://img.b2bpic.net/free-photo/front-view-young-attractive-female-pink-t-shirt-blue-jeans-holding-glass-water-with-smile_140725-21102.jpg", imageAlt: "Front view young attractive female in pink t-shirt and blue jeans holding glass of water with smile", backgroundSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg" },
+    { name: "Peter C.", quote: "The ruffles make so much foam with my bar soap! Plus hanging it in the shower keeps my soap dry and lasting longer.", role: "San Francisco, CA", imageSrc: "https://img.b2bpic.net/free-photo/portrait-young-man-wearing-white-casual-long-sleeve-shirt-gray-cap_176532-8195.jpg", imageAlt: "Portrait of young man wearing white casual long sleeve shirt and gray cap", backgroundSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg" },
+    { name: "Jordan W.", quote: "Bought the 4-pack set for our family. Gorgeous pastel colors and super soft on sensitive skin.", role: "New York, NY", imageSrc: "https://img.b2bpic.net/free-photo/closeup-pretty-sporty-girl-drinking-by-city-river_1262-6036.jpg", imageAlt: "Closeup of Pretty Sporty Girl Drinking by City River", backgroundSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg" },
   ],
   products = [
-    { name: "Red Berry", pack: "6 pack", price: "$45.99", imageSrc: `${MEDIA}/img/weeby-berry-card.webp`, imageAlt: "Can of Red Berry soda", href: "#products" },
-    { name: "Guava Kiwi", pack: "6 pack", price: "$45.99", imageSrc: `${MEDIA}/img/weeby-guava-card.webp`, imageAlt: "Can of Guava Kiwi soda", href: "#products" },
-    { name: "Lemon Lime", pack: "6 pack", price: "$45.99", imageSrc: `${MEDIA}/img/weeby-lemon-card.webp`, imageAlt: "Can of Lemon Lime soda", href: "#products" },
+    { name: "Matcha Green Pouch", pack: "1 Pouch", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg", imageAlt: "Matcha green soap saver pouch", href: "#products" },
+    { name: "Lavender Bloom Pouch", pack: "1 Pouch", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg", imageAlt: "Lavender bloom soap saver pouch", href: "#products" },
+    { name: "Pastel 4-Piece Set", pack: "4 Pouches", price: "$18.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg", imageAlt: "Pastel 4-piece soap saver set", href: "#products" },
   ],
-  productButtonText = "Buy Now",
+  productButtonText = "Shop Now",
   ariaLabel = "Testimonials",
   className,
 }: TestimonialStickyPhotosProps) {

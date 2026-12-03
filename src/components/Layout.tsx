@@ -7,61 +7,69 @@ export default function Layout() {
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground">
       <header data-webild-section="Header" data-section="navbar" className="contents">
         <NavbarCartWordmark
-          brand="Weeby"
-          logoSrc="https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-logo-white.png"
+          brand="RuffleScrub"
+          logoSrc=""
           homeHref="#hero"
           shopItem={{
             name: "Shop",
-            href: "#products"
+            href: "#products",
           }}
           products={[
             {
-              name: "Red Berry",
-              description: "Raspberry, red berry and blueberry in one juicy, fizzy sip. 5g sugar, 2g prebiotic fiber and a splash of apple cider vinegar.",
-              price: "$45.99",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-berry-card.webp",
-              imageAlt: "Can of Red Berry soda",
-              href: "#products"
-            },
-            {
-              name: "Guava Kiwi",
-              description: "Pink guava and ripe kiwi in a sunny, tropical fizz. Lightly sweet, gut-friendly, vacation in a can.",
-              price: "$45.99",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-guava-card.webp",
-              imageAlt: "Can of Guava Kiwi soda",
-              href: "#products"
-            },
-            {
-              name: "Lemon Lime",
-              description: "Zesty lemon meets bright lime for the crispest sip in the fridge. Tart, sparkly and seriously refreshing.",
-              price: "$45.99",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-lemon-card.webp",
-              imageAlt: "Can of Lemon Lime soda",
-              href: "#products"
-            },
-            {
-              name: "Variety Pack",
-              description: "All three flavours: 4 cans each of Red Berry, Guava Kiwi and Lemon Lime. One box, every mood covered.",
-              price: "$47.99",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-variety-card.webp",
-              imageAlt: "Variety pack box",
+              name: "Matcha Green Pouch",
+              description: "Ultra-soft 3D mesh loofah pouch in Matcha Green. Holds bar soap securely for maximum rich lather.",
+              price: "$6.99",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg",
+              imageAlt: "Matcha Green soap saver pouch",
               href: "#products",
-              tag: "Best Seller"
-            }
+            },
+            {
+              name: "Lavender Bloom Pouch",
+              description: "Soft pastel purple ruffled soap saver pouch with adjustable wood-bead drawstring loop.",
+              price: "$6.99",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg",
+              imageAlt: "Lavender Bloom soap saver pouch",
+              href: "#products",
+            },
+            {
+              name: "Vanilla Cream Pouch",
+              description: "Aesthetic cream ivory bath mesh pouch for gentle daily skin exfoliation.",
+              price: "$6.99",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg",
+              imageAlt: "Vanilla Cream soap saver pouch",
+              href: "#products",
+            },
+            {
+              name: "Pastel 4-Piece Set",
+              description: "Complete bath set with 4 soft pastel ruffled pouches (Matcha, Lavender, Vanilla, Rose).",
+              price: "$18.99",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg",
+              imageAlt: "Pastel 4-piece soap saver set",
+              href: "#products",
+              tag: "Best Seller",
+            },
           ]}
           shopButton={{
             text: "All products",
-            href: "#products"
+            href: "#products",
           }}
           navItems={[
             {
-              name: "For Teams",
-              href: "#contact"
-            }
+              name: "Benefits",
+              href: "#features",
+            },
+            {
+              name: "Reviews",
+              href: "#testimonial",
+            },
+            {
+              name: "FAQ",
+              href: "#faq",
+            },
           ]}
           accountItem={{
             name: "Account",
-            href: "#"
+            href: "#",
           }}
           cartText="Cart"
           cartCount={0}
@@ -78,65 +86,56 @@ export default function Layout() {
               title: "Shop",
               items: [
                 {
-                  text: "All products",
-                  href: "#products"
+                  text: "All Pouches",
+                  href: "#products",
                 },
                 {
-                  text: "Bundles",
-                  href: "#products"
-                }
-              ]
+                  text: "Bundles & Sets",
+                  href: "#products",
+                },
+              ],
             },
             {
               title: "Company",
               items: [
                 {
-                  text: "Delivery & Returns",
-                  href: "#faq"
+                  text: "How to Use",
+                  href: "#features",
                 },
                 {
                   text: "FAQ",
-                  href: "#faq"
+                  href: "#faq",
                 },
                 {
-                  text: "Support",
-                  href: "#contact"
-                }
-              ]
+                  text: "Contact Support",
+                  href: "#contact",
+                },
+              ],
             },
             {
-              title: "Stay in touch",
+              title: "Social",
               items: [
                 {
                   text: "Instagram",
                   href: "#",
-                  arrow: true
+                  arrow: true,
                 },
                 {
                   text: "TikTok",
                   href: "#",
-                  arrow: true
+                  arrow: true,
                 },
                 {
-                  text: "Facebook",
+                  text: "Pinterest",
                   href: "#",
-                  arrow: true
+                  arrow: true,
                 },
-                {
-                  text: "Linkedin",
-                  href: "#",
-                  arrow: true
-                }
-              ]
-            }
+              ],
+            },
           ]}
-          logoSrc="https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-logo-cream.png"
-          logoAlt="Weeby"
-          copyright="© 2026 Weeby. All rights reserved."
-          creditsLink={{
-            text: "3D credits",
-            href: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/credits.txt"
-          }}
+          logoSrc=""
+          logoAlt="RuffleScrub"
+          copyright="© 2026 RuffleScrub Bath & Body. All rights reserved."
         />
       </footer>
     </div>

@@ -29,16 +29,14 @@ type ProductCardCarouselProps = {
   className?: string;
 };
 
-const MEDIA = "https://storage.googleapis.com/webild/default/templates/prebiotic-soda";
-
 export default function ProductCardCarousel({
-  label = "3 Flavours",
-  title = "Fresh fizz delivered monthly. Your fridge, fully Weeby",
+  label = "Bath Essentials",
+  title = "Soft on skin, tough on dry patches. Pick your daily pouch shade.",
   items = [
-    { title: "Red Berry", size: "355ml", price: "$45.99", imageSrc: `${MEDIA}/img/weeby-berry-studio.webp`, imageAlt: "Red Berry can with fresh berries", hoverImageSrc: `${MEDIA}/img/weeby-berry-ice.webp`, hoverImageAlt: "Red Berry can on ice", href: "#products" },
-    { title: "Guava Kiwi", size: "355ml", price: "$45.99", imageSrc: `${MEDIA}/img/weeby-guava-studio.webp`, imageAlt: "Guava Kiwi can with guava and kiwi", hoverImageSrc: `${MEDIA}/img/weeby-guava-ice.webp`, hoverImageAlt: "Guava Kiwi can on ice", href: "#products" },
-    { title: "Lemon Lime", size: "355ml", price: "$45.99", imageSrc: `${MEDIA}/img/weeby-lemon-studio.webp`, imageAlt: "Lemon Lime can with lemon and lime", hoverImageSrc: `${MEDIA}/img/weeby-lemon-ice.webp`, hoverImageAlt: "Lemon Lime can on ice", href: "#products" },
-    { title: "Variety Pack", size: "355ml", price: "$47.99", imageSrc: `${MEDIA}/img/weeby-variety-studio.webp`, imageAlt: "Variety pack of all three flavours", hoverImageSrc: `${MEDIA}/img/weeby-variety-ice.webp`, hoverImageAlt: "Variety pack cans on ice", tag: "Best Seller", href: "#products" },
+    { title: "Matcha Green Pouch", size: "Standard Fit", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg", imageAlt: "Hand inserting soap bar into Matcha Green ruffled pouch", hoverImageSrc: "photo://soft green bath loofah mesh scrubber in clean shower", hoverImageAlt: "Matcha green ruffled pouch in shower", href: "#products" },
+    { title: "Lavender Bloom Pouch", size: "Standard Fit", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg", imageAlt: "Lavender Purple ruffled bath mesh pouch", hoverImageSrc: "photo://lavender bath loofah mesh scrubber in bathroom", hoverImageAlt: "Lavender loofah pouch", href: "#products" },
+    { title: "Vanilla Cream Pouch", size: "Standard Fit", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg", imageAlt: "Vanilla Cream soft ruffled bath scrubber", hoverImageSrc: "photo://cream bath loofah pouch product display", hoverImageAlt: "Vanilla cream loofah pouch", href: "#products" },
+    { title: "Pastel 4-Piece Set", size: "4 Pouches", price: "$18.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg", imageAlt: "Pastel soap saver pouches in wire basket", hoverImageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg", hoverImageAlt: "Ruffled soap saver pouches flat lay", tag: "Best Seller", href: "#products" },
   ],
   previousText = "Prev",
   nextText = "Next",

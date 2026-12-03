@@ -24,8 +24,6 @@ type FooterFizzWordmarkProps = {
 type Bubble = { x: number; y: number; r: number; vx: number; vy: number; wob: number; wobSpeed: number; life: number; popAt: number };
 type Pop = { x: number; y: number; r: number; t: number };
 
-const MEDIA = "https://storage.googleapis.com/webild/default/templates/prebiotic-soda";
-
 const useFizz = (rootRef: React.RefObject<HTMLElement | null>, canvasRef: React.RefObject<HTMLCanvasElement | null>, logoRef: React.RefObject<HTMLImageElement | null>, off: boolean) => {
   useEffect(() => {
     const root = rootRef.current;
@@ -190,9 +188,9 @@ export default function FooterFizzWordmark({
       ],
     },
   ],
-  logoSrc = `${MEDIA}/img/weeby-logo-cream.png`,
-  logoAlt = "Weeby",
-  copyright = "© 2026 Weeby. All rights reserved.",
+  logoSrc = "",
+  logoAlt = "RuffleScrub",
+  copyright = "© 2026 RuffleScrub Bath & Body. All rights reserved.",
   creditsLink = { text: "3D credits", href: "#credits" },
   siteBy,
   ariaLabel = "Footer",

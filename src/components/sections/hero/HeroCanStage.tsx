@@ -5,6 +5,7 @@ import { twMerge } from "tailwind-merge";
 import { introSignal } from "@/components/kit/introSignal";
 import UnmaskChars from "@/components/kit/UnmaskChars";
 import MiniProductCard from "@/components/kit/MiniProductCard";
+import Media from "@/components/kit/Media";
 import { useSiteForm } from "@/components/kit/submitForm";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -21,6 +22,8 @@ type HeroCanStageProps = {
   successText?: string;
   sendingText?: string;
   errorText?: string;
+  heroImageSrc?: string;
+  heroImageAlt?: string;
   className?: string;
 };
 
@@ -38,17 +41,29 @@ function OfferLine({ shown, order, reduce, className, children }: { shown: boole
   );
 }
 
-const MEDIA = "https://storage.googleapis.com/webild/default/templates/prebiotic-soda";
-
 export default function HeroCanStage({
-  title = "Sip happy.",
-  titleSecond = "Stay Weeby.",
-  card = { name: "Variety Pack", pack: "12 pack", price: "$47.99", imageSrc: `${MEDIA}/img/weeby-variety-card.webp`, imageAlt: "Variety pack of prebiotic soda cans", href: "#products" },
-  cardButtonText = "Buy Now",
-  offer = { text: "Join Weeby and enjoy 10% off your first order", closeText: "Close", placeholder: "YOUR EMAIL ADDRESS", buttonText: "Submit" },
+  title = "Rich Lather.",
+  titleSecond = "Zero Waste.",
+  card = {
+    name: "Pastel Set 4-Pack",
+    pack: "4 Pouches",
+    price: "$18.99",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg",
+    imageAlt: "Pastel soap saver pouches in wire basket",
+    href: "#products",
+  },
+  cardButtonText = "Shop Now",
+  offer = {
+    text: "Join RuffleScrub & save 15% on your first set",
+    closeText: "Close",
+    placeholder: "YOUR EMAIL ADDRESS",
+    buttonText: "Submit",
+  },
   successText = "Thanks, check your inbox",
   sendingText = "Sending...",
   errorText = "Not sent, please try again",
+  heroImageSrc = "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg",
+  heroImageAlt = "Soft ruffled soap saver pouches in matcha, lavender, and vanilla",
   className,
 }: HeroCanStageProps) {
   const reduce = useReducedMotion();
@@ -67,10 +82,19 @@ export default function HeroCanStage({
   const lines = [title, titleSecond].filter(Boolean);
 
   return (
-    <section aria-label={lines.join(" ")} className={cn("relative z-[1] -mb-[100svh] h-[200svh] [--u:clamp(0.85rem,0.8071rem+0.2143vw,1rem)]", className)}>
-      <div data-can-pose="hero" aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-svh" />
-      <div className="sticky top-0 h-svh overflow-hidden text-secondary-foreground">
-        <div className="mx-auto flex h-full w-[var(--container)] flex-col items-start pt-[calc(var(--u)*5.5)] min-[48rem]:pt-[calc(var(--u)*8)] min-[62rem]:justify-center min-[62rem]:pt-0">
+    <section aria-label={lines.join(" ")} className={cn("relative z-[1] min-h-[90svh] pb-[calc(var(--u)*4)] [--u:clamp(0.85rem,0.8071rem+0.2143vw,1rem)]", className)}>
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        <Media
+          src={heroImageSrc}
+          alt={heroImageAlt}
+          loading="eager"
+          decoding="async"
+          className="size-full object-cover opacity-35 dark:opacity-25"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/40" />
+      </div>
+      <div className="relative z-10 mx-auto flex min-h-[80svh] w-[var(--container)] flex-col justify-center pt-[calc(var(--u)*6)] pb-[calc(var(--u)*4)] text-foreground">
+        <div className="max-w-[70rem]">
           <h1 className="relative z-[1] w-full font-[family-name:var(--font-heading)] text-[length:var(--text-display)] uppercase leading-[0.8] tracking-[-0.01em] min-[62rem]:tracking-normal">
             {lines.map((line, index) => (
               <motion.div
@@ -84,48 +108,58 @@ export default function HeroCanStage({
               </motion.div>
             ))}
           </h1>
+          <p className="mt-[calc(var(--u)*1.5)] max-w-[42ch] text-[length:var(--text-lead)] font-medium text-muted-foreground leading-snug">
+            The 3D ruffled mesh soap saver pouch that transforms any bar soap into a cloud of rich, exfoliating foam.
+          </p>
         </div>
+
         {(card || offer) && (
-          <div className="absolute bottom-[var(--u)] right-[var(--u)] z-10 flex w-[calc(100%-2*var(--gutter))] flex-col gap-[calc(var(--u)*0.5)] min-[62rem]:w-[calc(var(--u)*20)]">
-            {card && <MiniProductCard items={[card]} buttonText={cardButtonText} />}
+          <div className="mt-[calc(var(--u)*3)] flex flex-wrap items-end gap-[calc(var(--u)*1.5)]">
+            {card && (
+              <div className="w-full sm:w-[20rem]">
+                <MiniProductCard items={[card]} buttonText={cardButtonText} />
+              </div>
+            )}
             <AnimatePresence initial={false}>
               {offer && offerOpen && (
                 <motion.div
                   key="offer"
                   initial={reduce ? false : { opacity: 0 }}
                   animate={{ opacity: shown || reduce ? 1 : 0 }}
-                  exit={{ opacity: 0, height: 0, marginTop: "calc(var(--u) * -0.5)" }}
+                  exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: reduce ? 0 : 1.2, ease: EXPO_OUT, delay: shown ? 0.5 : 0 }}
-                  className="hidden overflow-hidden rounded-[calc(var(--u)*0.25)] lg:block"
+                  className="w-full sm:w-[22rem] overflow-hidden rounded-[calc(var(--u)*0.5)] border border-border/50 bg-card/90 backdrop-blur-md p-[calc(var(--u)*0.75)] shadow-lg"
                 >
-                  <div className="flex h-[calc(var(--u)*6.25)] flex-col justify-between bg-[oklch(from_var(--card)_l_c_h_/_calc(0.15+max(0,0.96-l)*0.8))] p-[calc(var(--u)*0.5)] text-[length:var(--text-label)] font-medium leading-none text-secondary-foreground backdrop-blur-[30px]">
+                  <div className="flex flex-col gap-[calc(var(--u)*0.5)] text-[length:var(--text-label)] font-medium text-foreground">
                     <div className="flex items-start justify-between gap-[calc(var(--u)*0.5)]">
                       <OfferLine shown={shown} order={0} reduce={!!reduce}>
                         <p>{offer.text}</p>
                       </OfferLine>
-                      <OfferLine shown={shown} order={1} reduce={!!reduce}>
-                        <button type="button" onClick={() => setOfferOpen(false)} className="-mr-[calc(var(--u)*0.25)] -mt-[calc(var(--u)*0.25)] cursor-pointer p-[calc(var(--u)*0.25)] text-secondary-foreground/65 transition-colors duration-300 hover:text-secondary-foreground">
-                          <p>{offer.closeText}</p>
-                        </button>
-                      </OfferLine>
+                      <button
+                        type="button"
+                        onClick={() => setOfferOpen(false)}
+                        className="cursor-pointer text-muted-foreground hover:text-foreground"
+                      >
+                        {offer.closeText}
+                      </button>
                     </div>
-                    <form onSubmit={form.onSubmit} className="flex items-center justify-between gap-[calc(var(--u)*0.5)]">
+                    <form onSubmit={form.onSubmit} className="mt-2 flex items-center gap-[calc(var(--u)*0.5)] border-b border-border pb-1">
                       {form.honeypot}
-                      <OfferLine shown={shown} order={2} reduce={!!reduce} className="flex-1">
-                        <input
-                          type="email"
-                          name="email"
-                          required
-                          aria-label={offer.placeholder}
-                          placeholder={offer.placeholder}
-                          className="w-full bg-transparent p-[calc(var(--u)*0.125)] text-[length:var(--text-label)] font-medium leading-none text-secondary-foreground outline-none placeholder:text-secondary-foreground/65"
-                        />
-                      </OfferLine>
-                      <OfferLine shown={shown} order={3} reduce={!!reduce}>
-                        <button type="submit" disabled={form.sent || form.sending} aria-live="polite" className="-mr-[calc(var(--u)*0.25)] cursor-pointer p-[calc(var(--u)*0.25)] text-secondary-foreground/65 transition-colors duration-300 hover:text-secondary-foreground">
-                          <p>{form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : offer.buttonText}</p>
-                        </button>
-                      </OfferLine>
+                      <input
+                        type="email"
+                        name="email"
+                        required
+                        aria-label={offer.placeholder}
+                        placeholder={offer.placeholder}
+                        className="w-full bg-transparent text-[length:var(--text-body)] font-medium text-foreground outline-none placeholder:text-muted-foreground"
+                      />
+                      <button
+                        type="submit"
+                        disabled={form.sent || form.sending}
+                        className="cursor-pointer font-semibold text-primary hover:opacity-80 whitespace-nowrap"
+                      >
+                        {form.sent ? successText : form.sending ? sendingText : form.failed ? errorText : offer.buttonText}
+                      </button>
                     </form>
                   </div>
                 </motion.div>

@@ -40,7 +40,6 @@ type ProductFlavourSliderProps = {
   className?: string;
 };
 
-const MEDIA = "https://storage.googleapis.com/webild/default/templates/prebiotic-soda";
 const COLORS = ["var(--accent)", "var(--tint-pink)", "var(--tint-green)"];
 
 const gradient = (color: string) => `linear-gradient(180deg, ${color}, color-mix(in srgb, ${color} 13%, black))`;
@@ -58,19 +57,19 @@ function Rise({ shown, delay, className, children }: { shown: boolean; delay: nu
 
 export default function ProductFlavourSlider({
   items = [
-    { title: "Red Berry", pack: "12 pack", price: "$45.99", imageSrc: `${MEDIA}/img/weeby-berry-card.webp`, imageAlt: "Can of Red Berry prebiotic soda", href: "#products" },
-    { title: "Guava Kiwi", pack: "12 pack", price: "$45.99", imageSrc: `${MEDIA}/img/weeby-guava-card.webp`, imageAlt: "Can of Guava Kiwi prebiotic soda", href: "#products" },
-    { title: "Lemon Lime", pack: "12 pack", price: "$45.99", imageSrc: `${MEDIA}/img/weeby-lemon-card.webp`, imageAlt: "Can of Lemon Lime prebiotic soda", href: "#products" },
+    { title: "Matcha Green", pack: "1 Pouch", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg", imageAlt: "Matcha Green ruffled soap saver pouch", color: "#688b72", href: "#products" },
+    { title: "Lavender Bloom", pack: "1 Pouch", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg", imageAlt: "Lavender Bloom ruffled soap saver pouch", color: "#9e7f8e", href: "#products" },
+    { title: "Vanilla Cream", pack: "1 Pouch", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg", imageAlt: "Vanilla Cream ruffled soap saver pouch", color: "#a89f91", href: "#products" },
   ],
-  label = "Prebiotic Soda",
-  logoSrc = `${MEDIA}/img/weeby-logo-white.png`,
-  logoAlt = "Weeby",
-  taglineLines = ["Gut-friendly", "Soda Pop"],
+  label = "Exfoliating Soap Pouches",
+  logoSrc = "",
+  logoAlt = "RuffleScrub",
+  taglineLines = ["3D Ruffled Mesh", "Soap Saver Pouch"],
   details = [
-    { title: "Real fruit juice", description: "Made with apple cider vinegar" },
-    { title: "2g prebiotic fiber", description: "Only 5g sugar and 25 calories" },
+    { title: "Rich Foam Lather", description: "Double-layered 3D mesh generates thick, velvety foam with minimal soap." },
+    { title: "Drawstring Hang-Dry", description: "Hangs in your shower to keep soap clean, dry, and lasting twice as long." },
   ],
-  buttonText = "Buy Now",
+  buttonText = "Shop Now",
   className,
 }: ProductFlavourSliderProps) {
   const reduce = useReducedMotion();
