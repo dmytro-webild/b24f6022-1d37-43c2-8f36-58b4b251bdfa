@@ -195,8 +195,8 @@ export default function HomePage() {
               name: "Jordan W.",
               quote: "Got the 3-piece pastel set for the family. Soft on sensitive skin and dries so quickly when hung in the shower.",
               role: "New York, NY",
-              imageSrc: "photo://smiling woman in bathroom with bath loofah",
-              imageAlt: "Woman smiling with bath loofah in bathroom",
+              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-logo-white.png",
+              imageAlt: "smiling woman in bathroom with bath loofah",
               backgroundSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg",
             },
           ]}
