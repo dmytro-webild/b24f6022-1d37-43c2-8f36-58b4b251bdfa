@@ -18,17 +18,17 @@ type FeaturesPourStageProps = {
 
 
 export default function FeaturesPourStage({
-  title = "Real Ingredients.",
-  titleSecond = "Real Good Fizz.",
-  primaryButton = { text: "Get in touch", href: "#contact" },
+  title = "Gentle Exfoliation.",
+  titleSecond = "Luxurious Lather.",
+  primaryButton = { text: "Shop All Pouches", href: "#products" },
   items = [
-    { title: "Real fruit juice", description: "Pressed from raspberries, guavas, kiwis, lemons and limes." },
-    { title: "Prebiotic fiber", description: "2g of agave inulin in every can to keep your gut happy." },
-    { title: "Apple cider vinegar", description: "A tangy splash of the classic gut-friendly tonic, for that bright, crisp bite." },
-    { title: "Less sugar", description: "Just 5g of sugar and 25 calories. All the pop, none of the crash." },
+    { title: "3D Ruffled Mesh Texture", description: "Multi-layered soft ruffles create thick, cloud-like foam with minimal soap friction." },
+    { title: "Zero-Waste Soap Saver", description: "Holds full bar soaps or gathers small leftover soap slivers so no soap ever gets wasted." },
+    { title: "Fast-Drying & Hygienic", description: "High-airflow mesh design allows quick draining and drying to prevent soap mush." },
+    { title: "Soft Drawstring Design", description: "Convenient loop to cinch soap tight and hang on shower hooks for a clean bath setup." },
   ],
-  imageSrc,
-  imageAlt = "",
+  imageSrc = "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg",
+  imageAlt = "Hand inserting bar soap into matcha green ruffled soap saver pouch",
   className,
 }: FeaturesPourStageProps) {
   return (

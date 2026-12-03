@@ -18,14 +18,12 @@ type FaqLineAccordionProps = {
 const EXPO_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const DEFAULT_ITEMS: FaqItem[] = [
-  { title: "How do I contact Weeby customer service?", description: "Reach the Weeby team through the contact form or by emailing hello@drinkweeby.com. You can edit, skip or cancel a subscription directly in your account dashboard." },
-  { title: "Can I purchase a large quantity for a conference or other event?", description: "Certainly! Fill out the contact form on our website or email hello@drinkweeby.com to connect with our team." },
-  { title: "How does the subscription work?", description: "Subscribe and save 15% on every order plus free shipping. Choose your delivery frequency, swap flavours, skip a shipment or cancel anytime, no fees, no hoops." },
-  { title: "Why is there apple cider vinegar in my soda?", description: "A splash of apple cider vinegar gives Weeby its bright, tangy bite, and it is a classic gut-friendly ingredient. We keep it light, so it tastes like soda, not salad dressing." },
-  { title: "What makes Weeby a prebiotic soda?", description: "Every can has 2g of prebiotic fiber from agave inulin, which feeds the good bacteria in your gut." },
-  { title: "How much sugar is in a can of Weeby?", description: "Just 5g of sugar and 25 calories per can, sweetened with cane sugar and a touch of stevia. No artificial sweeteners and no weird aftertaste." },
-  { title: "Is there caffeine in Weeby?", description: "Nope. Weeby is caffeine-free, so you can crack one open at breakfast, after the gym or at midnight." },
-  { title: "What is Weeby?", description: "Weeby is a bright, bubbly prebiotic soda made with real fruit juice, apple cider vinegar and prebiotic fiber. All the fun of soda pop, way less sugar." },
+  { title: "How do I use the RuffleScrub Soap Saver Pouch?", description: "Place your favorite bar of soap inside the pouch, cinch the drawstring using the wooden toggle, wet with warm water, and gently massage between hands for instant rich foam lather." },
+  { title: "Can I put small leftover soap slivers inside?", description: "Yes! RuffleScrub is designed to gather all small leftover soap pieces that are usually hard to hold, turning them into a rich lathering experience with zero waste." },
+  { title: "How do I wash and maintain the pouch?", description: "After showering, rinse off any remaining lather and hang the pouch by its drawstring in a dry, well-ventilated area so it dries quickly between uses." },
+  { title: "What size soap bars fit in the pouch?", description: "Our flexible 3D ruffled mesh stretches easily to accommodate all standard rectangular, oval, and handmade artisan bar soaps up to 4 inches." },
+  { title: "Is the mesh gentle on sensitive skin?", description: "Yes, our multi-layered nylon mesh is ultra-soft and engineered for gentle daily exfoliation without scratching or skin irritation." },
+  { title: "How long does a pouch last?", description: "With normal daily use and proper hang-drying, each pouch is durable, mold-resistant, and reusable for 6 to 12 months." },
 ];
 
 export default function FaqLineAccordion({

@@ -11,67 +11,30 @@ import LoaderScribbleUnwind from "@/components/loaders/LoaderScribbleUnwind";
 export default function HomePage() {
   return (
     <>
-      <CanFlavourStage
-        flavours={[
-          {
-            name: "Red Berry",
-            labelSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/textures/weeby-berry.webp",
-            fruitSrcs: [
-              "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/models/fruit/blueberry.glb",
-              "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/models/fruit/raspberry.glb",
-              "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/models/fruit/blackberry.glb"
-            ]
-          },
-          {
-            name: "Guava Kiwi",
-            labelSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/textures/weeby-guava.webp",
-            fruitSrcs: [
-              "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/models/fruit/kiwi.glb",
-              "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/models/fruit/kiwi-half.glb",
-              "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/models/fruit/guava.glb"
-            ]
-          },
-          {
-            name: "Lemon Lime",
-            labelSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/textures/weeby-lemon.webp",
-            fruitSrcs: [
-              "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/models/fruit/lemon.glb",
-              "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/models/fruit/lime.glb",
-              "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/models/fruit/lime-half.glb"
-            ]
-          }
-        ]}
-        canSrc="https://storage.googleapis.com/webild/default/templates/prebiotic-soda/models/AnimCan.glb"
-        paperSrc="https://storage.googleapis.com/webild/default/templates/prebiotic-soda/models/Paper.glb"
-        envSrc="https://storage.googleapis.com/webild/default/templates/prebiotic-soda/env/hdr.ktx2"
-        pourCanSrc="https://storage.googleapis.com/webild/default/templates/prebiotic-soda/models/CanWater.glb"
-        pourLabelSrc="https://storage.googleapis.com/webild/default/templates/prebiotic-soda/textures/weeby-lemon.webp"
-        pourVideoSrc="https://storage.googleapis.com/webild/default/templates/prebiotic-soda/video/SodaLoop.webm"
-      />
+      <CanFlavourStage />
 
-      <LoaderScribbleUnwind
-        logoSrc="https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-logo-white.png"
-        logoAlt="Weeby"
-      />
+      <LoaderScribbleUnwind logoAlt="RuffleScrub" />
 
       <div id="hero" data-webild-section="HeroCanStage" data-webild-section-id="HeroCanStage-1" data-section="hero" className="contents" data-scene>
         <HeroCanStage
-          title="Sip happy."
-          titleSecond="Stay Weeby."
+          title="Rich Lather."
+          titleSecond="Zero Waste."
+          heroImageSrc="https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg"
+          heroImageAlt="Soft ruffled soap saver pouches in matcha green, lavender, and cream"
           card={{
-            name: "Variety Pack",
-            pack: "12 pack",
-            price: "$47.99",
-            imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-variety-card.webp",
-            imageAlt: "Weeby variety pack",
-            href: "#products"
+            name: "Pastel Set 4-Pack",
+            pack: "4 Pouches",
+            price: "$18.99",
+            imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg",
+            imageAlt: "Pastel ruffled soap saver pouches in wire basket",
+            href: "#products",
           }}
-          cardButtonText="Buy Now"
+          cardButtonText="Shop Now"
           offer={{
-            text: "Join Weeby and enjoy 10% off your first order",
+            text: "Join RuffleScrub Club & save 15% on your first set",
             closeText: "Close",
             placeholder: "YOUR EMAIL ADDRESS",
-            buttonText: "Submit"
+            buttonText: "Submit",
           }}
         />
       </div>
@@ -80,97 +43,96 @@ export default function HomePage() {
         <ProductFlavourSlider
           items={[
             {
-              title: "Red Berry",
-              pack: "12 pack",
-              price: "$45.99",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-berry-card.webp",
-              imageAlt: "Can of Red Berry soda",
-              href: "#products"
+              title: "Matcha Green",
+              pack: "1 Pouch",
+              price: "$6.99",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg",
+              imageAlt: "Hand placing soap bar inside Matcha Green ruffled pouch",
+              color: "#688b72",
+              href: "#products",
             },
             {
-              title: "Guava Kiwi",
-              pack: "12 pack",
-              price: "$45.99",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-guava-card.webp",
-              imageAlt: "Can of Guava Kiwi soda",
-              href: "#products"
+              title: "Lavender Bloom",
+              pack: "1 Pouch",
+              price: "$6.99",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg",
+              imageAlt: "Lavender Bloom ruffled soap saver pouch",
+              color: "#9e7f8e",
+              href: "#products",
             },
             {
-              title: "Lemon Lime",
-              pack: "12 pack",
-              price: "$45.99",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-lemon-card.webp",
-              imageAlt: "Can of Lemon Lime soda",
-              href: "#products"
-            }
+              title: "Vanilla Cream",
+              pack: "1 Pouch",
+              price: "$6.99",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg",
+              imageAlt: "Vanilla Cream soft mesh bath pouch",
+              color: "#a89f91",
+              href: "#products",
+            },
           ]}
-          label="Prebiotic Soda"
-          logoSrc="https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-logo-white.png"
-          logoAlt="Weeby"
-          taglineLines={[
-            "Gut-friendly",
-            "Soda Pop"
-          ]}
+          label="Exfoliating Soap Pouches"
+          logoAlt="RuffleScrub"
+          taglineLines={["3D Ruffled Mesh", "Soap Saver Pouch"]}
           details={[
             {
-              title: "Real fruit juice",
-              description: "Made with apple cider vinegar"
+              title: "Rich Foam Lather",
+              description: "Double-layered 3D mesh generates thick, velvety foam with minimal soap.",
             },
             {
-              title: "2g prebiotic fiber",
-              description: "Only 5g sugar and 25 calories"
-            }
+              title: "Drawstring Hang-Dry",
+              description: "Hangs in your shower to keep soap clean, dry, and lasting twice as long.",
+            },
           ]}
-          buttonText="Buy Now"
+          buttonText="Shop Now"
         />
       </div>
 
       <div id="products" data-webild-section="ProductCardCarousel" data-webild-section-id="ProductCardCarousel-1" data-section="products">
         <ProductCardCarousel
-          label="3 Flavours"
-          title="Fresh fizz delivered monthly. Your fridge, fully Weeby"
+          label="Bath Essentials"
+          title="Soft on skin, tough on dry patches. Pick your daily pouch shade."
           items={[
             {
-              title: "Red Berry",
-              size: "355ml",
-              price: "$45.99",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-berry-studio.webp",
-              imageAlt: "Red Berry can with fresh berries",
-              hoverImageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-berry-ice.webp",
-              hoverImageAlt: "Red Berry can on ice",
-              href: "#products"
+              title: "Matcha Green Pouch",
+              size: "Standard Fit",
+              price: "$6.99",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg",
+              imageAlt: "Hand inserting soap bar into Matcha Green ruffled pouch",
+              hoverImageSrc: "photo://soft green bath loofah mesh scrubber in clean shower",
+              hoverImageAlt: "Matcha green ruffled pouch in shower",
+              href: "#products",
             },
             {
-              title: "Guava Kiwi",
-              size: "355ml",
-              price: "$45.99",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-guava-studio.webp",
-              imageAlt: "Guava Kiwi can with guava and kiwi",
-              hoverImageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-guava-ice.webp",
-              hoverImageAlt: "Guava Kiwi can on ice",
-              href: "#products"
+              title: "Lavender Bloom Pouch",
+              size: "Standard Fit",
+              price: "$6.99",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg",
+              imageAlt: "Lavender Purple ruffled bath mesh pouch",
+              hoverImageSrc: "photo://lavender bath loofah mesh scrubber in bathroom",
+              hoverImageAlt: "Lavender loofah pouch",
+              href: "#products",
             },
             {
-              title: "Lemon Lime",
-              size: "355ml",
-              price: "$45.99",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-lemon-studio.webp",
-              imageAlt: "Lemon Lime can with lemons and limes",
-              hoverImageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-lemon-ice.webp",
-              hoverImageAlt: "Lemon Lime can on ice",
-              href: "#products"
+              title: "Vanilla Cream Pouch",
+              size: "Standard Fit",
+              price: "$6.99",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg",
+              imageAlt: "Vanilla Cream soft ruffled bath scrubber",
+              hoverImageSrc: "photo://cream bath loofah pouch product display",
+              hoverImageAlt: "Vanilla cream loofah pouch",
+              href: "#products",
             },
             {
-              title: "Variety Pack",
-              size: "355ml",
-              price: "$47.99",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-variety-studio.webp",
-              imageAlt: "Weeby variety pack",
-              hoverImageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-variety-ice.webp",
-              hoverImageAlt: "Weeby variety pack on ice",
+              title: "Pastel 4-Piece Set",
+              size: "4 Pouches",
+              price: "$18.99",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg",
+              imageAlt: "Pastel soap saver pouches in wire basket",
+              hoverImageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg",
+              hoverImageAlt: "Ruffled soap saver pouches flat lay",
               tag: "Best Seller",
-              href: "#products"
-            }
+              href: "#products",
+            },
           ]}
           previousText="Prev"
           nextText="Next"
@@ -179,144 +141,138 @@ export default function HomePage() {
 
       <div id="features" data-webild-section="FeaturesPourStage" data-webild-section-id="FeaturesPourStage-1" data-section="features" data-scene>
         <FeaturesPourStage
-          title="Real Ingredients."
-          titleSecond="Real Good Fizz."
+          title="Gentle Exfoliation."
+          titleSecond="Luxurious Lather."
           primaryButton={{
-            text: "Get in touch",
-            href: "#contact"
+            text: "Shop All Pouches",
+            href: "#products",
           }}
+          imageSrc="https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg"
+          imageAlt="Hand inserting bar soap into matcha green ruffled soap saver pouch"
           items={[
             {
-              title: "Real fruit juice",
-              description: "Pressed from raspberries, guavas, kiwis, lemons and limes."
+              title: "3D Ruffled Mesh Texture",
+              description: "Multi-layered soft ruffles create thick, cloud-like foam with minimal soap friction.",
             },
             {
-              title: "Prebiotic fiber",
-              description: "2g of agave inulin in every can to keep your gut happy."
+              title: "Zero-Waste Soap Saver",
+              description: "Holds full bar soaps or gathers small leftover soap slivers so no soap ever gets wasted.",
             },
             {
-              title: "Apple cider vinegar",
-              description: "A tangy splash of the classic gut-friendly tonic, for that bright, crisp bite."
+              title: "Fast-Drying & Hygienic",
+              description: "High-airflow mesh design allows quick draining and drying to prevent soap mush.",
             },
             {
-              title: "Less sugar",
-              description: "Just 5g of sugar and 25 calories. All the pop, none of the crash."
-            }
+              title: "Soft Drawstring Design",
+              description: "Convenient loop to cinch soap tight and hang on shower hooks for a clean bath setup.",
+            },
           ]}
         />
       </div>
 
       <div id="testimonial" data-webild-section="TestimonialStickyPhotos" data-webild-section-id="TestimonialStickyPhotos-1" data-section="testimonial">
         <TestimonialStickyPhotos
-          stickyTitle="Good Gut Soda"
-          title="They can confirm."
+          stickyTitle="Bath Rituals"
+          title="Loved in the shower."
           items={[
             {
               name: "Lexie D.",
-              quote: "I love that it's only 5g of sugar. Tastes like a treat, feels like a good decision.",
-              role: "Lawyer, Los Angeles",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-testimonial-h1.webp",
-              imageAlt: "Lexie holding a can of Weeby",
-              backgroundSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-testimonial-bg3.webp"
+              quote: "I used to waste so many tiny soap slivers. This pouch turns every single piece into amazing rich lather!",
+              role: "Los Angeles, CA",
+              imageSrc: "photo://young woman holding bath loofah sponge in bathroom",
+              imageAlt: "Lexie holding bath scrubber",
+              backgroundSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg",
             },
             {
               name: "Peter C.",
-              quote: "Weeby is the only soda I don't feel weird about cracking open at 3pm.",
-              role: "VP Sales, San Francisco",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-testimonial-h2.webp",
-              imageAlt: "Peter holding a can of Weeby",
-              backgroundSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-testimonial-bg2.webp"
+              quote: "The ruffles make so much foam with my bar soap! Plus hanging it in the shower keeps my soap dry and lasting longer.",
+              role: "San Francisco, CA",
+              imageSrc: "photo://man with clean skin in bathroom",
+              imageAlt: "Peter in shower",
+              backgroundSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg",
             },
             {
               name: "Jordan W.",
-              quote: "Weeby is basically a personality trait at our office now. The fridge never stays stocked for long.",
-              role: "Founder, New York",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-testimonial-h3.webp",
-              imageAlt: "Jordan holding a can of Weeby",
-              backgroundSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-testimonial-bg1.webp"
-            }
+              quote: "Bought the 4-pack set for our family. Gorgeous pastel colors and super soft on sensitive skin.",
+              role: "New York, NY",
+              imageSrc: "photo://woman smiling in luxury bathroom with bath product",
+              imageAlt: "Jordan holding bath pouch",
+              backgroundSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg",
+            },
           ]}
           products={[
             {
-              name: "Red Berry",
-              pack: "6 pack",
-              price: "$45.99",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-berry-card.webp",
-              imageAlt: "Can of Red Berry soda",
-              href: "#products"
+              name: "Matcha Green Pouch",
+              pack: "1 Pouch",
+              price: "$6.99",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg",
+              imageAlt: "Matcha green soap saver pouch",
+              href: "#products",
             },
             {
-              name: "Guava Kiwi",
-              pack: "6 pack",
-              price: "$45.99",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-guava-card.webp",
-              imageAlt: "Can of Guava Kiwi soda",
-              href: "#products"
+              name: "Lavender Bloom Pouch",
+              pack: "1 Pouch",
+              price: "$6.99",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg",
+              imageAlt: "Lavender bloom soap saver pouch",
+              href: "#products",
             },
             {
-              name: "Lemon Lime",
-              pack: "6 pack",
-              price: "$45.99",
-              imageSrc: "https://storage.googleapis.com/webild/default/templates/prebiotic-soda/img/weeby-lemon-card.webp",
-              imageAlt: "Can of Lemon Lime soda",
-              href: "#products"
-            }
+              name: "Pastel 4-Piece Set",
+              pack: "4 Pouches",
+              price: "$18.99",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg",
+              imageAlt: "Pastel 4-piece soap saver set",
+              href: "#products",
+            },
           ]}
-          productButtonText="Buy Now"
+          productButtonText="Shop Now"
         />
       </div>
 
       <div id="faq" data-webild-section="FaqLineAccordion" data-webild-section-id="FaqLineAccordion-1" data-section="faq">
         <FaqLineAccordion
-          title="Some answers"
+          title="Got questions?"
           primaryButton={{
             text: "Get in touch",
-            href: "#contact"
+            href: "#contact",
           }}
           items={[
             {
-              title: "How do I contact Weeby customer service?",
-              description: "You can reach the Weeby team via the contact form at DrinkWeeby.com or by emailing hello@drinkweeby.com. For subscription questions, like editing, skipping or canceling, you can manage everything directly in your account dashboard at DrinkWeeby.com."
+              title: "How do I use the RuffleScrub Soap Saver Pouch?",
+              description: "Place your favorite bar of soap inside the pouch, cinch the drawstring using the wooden toggle, wet with warm water, and gently massage between hands for instant rich foam lather.",
             },
             {
-              title: "Can I purchase a large quantity for a conference or other event?",
-              description: "Certainly! Fill out the contact form on our website or email hello@drinkweeby.com to connect with our team."
+              title: "Can I put small leftover soap slivers inside?",
+              description: "Yes! RuffleScrub is designed to gather all small leftover soap pieces that are usually hard to hold, turning them into a rich lathering experience with zero waste.",
             },
             {
-              title: "How does the subscription work?",
-              description: "Subscribe at DrinkWeeby.com and save 15% on every order plus get free shipping. You can choose your delivery frequency (every 30, 60, or 90 days), swap flavours, skip a shipment, or cancel anytime, no fees, no hoops. Manage everything directly through your account dashboard at DrinkWeeby.com/account. The easiest way to keep your fridge stocked."
+              title: "How do I wash and maintain the pouch?",
+              description: "After showering, rinse off any remaining lather and hang the pouch by its drawstring in a dry, well-ventilated area so it dries quickly between uses.",
             },
             {
-              title: "Why is there apple cider vinegar in my soda?",
-              description: "A splash of apple cider vinegar gives Weeby its bright, tangy bite, and it is a classic gut-friendly ingredient. We keep it light, so it tastes like soda, not salad dressing."
+              title: "What size soap bars fit in the pouch?",
+              description: "Our flexible 3D ruffled mesh stretches easily to accommodate all standard rectangular, oval, and handmade artisan bar soaps up to 4 inches.",
             },
             {
-              title: "What makes Weeby a prebiotic soda?",
-              description: "Every can has 2g of prebiotic fiber from agave inulin, which feeds the good bacteria in your gut."
+              title: "Is the mesh gentle on sensitive skin?",
+              description: "Yes, our multi-layered nylon mesh is ultra-soft and engineered for gentle daily exfoliation without scratching or skin irritation.",
             },
             {
-              title: "How much sugar is in a can of Weeby?",
-              description: "Just 5g of sugar and 25 calories per can, sweetened with cane sugar and a touch of stevia. No artificial sweeteners and no weird aftertaste."
+              title: "How long does a pouch last?",
+              description: "With normal daily use and proper hang-drying, each pouch is durable, mold-resistant, and reusable for 6 to 12 months.",
             },
-            {
-              title: "Is there caffeine in Weeby?",
-              description: "Nope. Weeby is caffeine-free, so you can crack one open at breakfast, after the gym or at midnight."
-            },
-            {
-              title: "What is Weeby?",
-              description: "Weeby is a bright, bubbly prebiotic soda made with real fruit juice, apple cider vinegar and prebiotic fiber. All the fun of soda pop, way less sugar."
-            }
           ]}
         />
       </div>
 
       <div id="contact" data-webild-section="ContactEmailLine" data-webild-section-id="ContactEmailLine-1" data-section="contact">
         <ContactEmailLine
-          title="Subscribe and save"
-          description="New flavors, limited releases and restocks"
+          title="Join the Lather Club"
+          description="Get 15% off your first order plus exclusive pastel color drop updates."
           placeholder="YOUR EMAIL ADDRESS"
           buttonText="Submit"
-          successText="You're on the list. Stay bubbly!"
+          successText="Welcome! Check your email for your 15% off code."
         />
       </div>
     </>
