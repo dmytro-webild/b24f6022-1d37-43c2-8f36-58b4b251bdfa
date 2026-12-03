@@ -57,9 +57,9 @@ function Rise({ shown, delay, className, children }: { shown: boolean; delay: nu
 
 export default function ProductFlavourSlider({
   items = [
-    { title: "Matcha Green", pack: "1 Pouch", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg", imageAlt: "Matcha Green ruffled soap saver pouch", color: "#688b72", href: "#products" },
-    { title: "Lavender Bloom", pack: "1 Pouch", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg", imageAlt: "Lavender Bloom ruffled soap saver pouch", color: "#9e7f8e", href: "#products" },
-    { title: "Vanilla Cream", pack: "1 Pouch", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg", imageAlt: "Vanilla Cream ruffled soap saver pouch", color: "#a89f91", href: "#products" },
+    { title: "Matcha Green", pack: "1 Pouch", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-w1suwse2.jpg?_wi=4", imageAlt: "Matcha Green ruffled soap saver pouch", color: "#688b72", href: "#products" },
+    { title: "Lavender Bloom", pack: "1 Pouch", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg?_wi=7", imageAlt: "Lavender Bloom ruffled soap saver pouch", color: "#9e7f8e", href: "#products" },
+    { title: "Vanilla Cream", pack: "1 Pouch", price: "$6.99", imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832386-j6ra80yu.jpg?_wi=8", imageAlt: "Vanilla Cream ruffled soap saver pouch", color: "#a89f91", href: "#products" },
   ],
   label = "Exfoliating Soap Pouches",
   logoSrc = "",

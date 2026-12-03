@@ -48,7 +48,7 @@ export default function HeroCanStage({
     name: "Pastel Set 4-Pack",
     pack: "4 Pouches",
     price: "$18.99",
-    imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg",
+    imageSrc: "https://storage.googleapis.com/webild/users/user_3MwYMTt5TLPYjn8GslW8bUtZtZG/uploaded-1796265832388-ds4b5hyp.jpg?_wi=3",
     imageAlt: "Pastel soap saver pouches in wire basket",
     href: "#products",
   },
