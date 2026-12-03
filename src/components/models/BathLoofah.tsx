@@ -7,150 +7,273 @@ import { useParts, placed } from "@/components/kit/codeModel";
 type BathLoofahProps = {
   color?: string;
   strapColor?: string;
+  woodColor?: string;
+  cordColor?: string;
 };
 
+function createRuffledRibbon(
+  radius: number,
+  phi: number,
+  theta: number,
+  roll: number,
+  width = 0.35,
+  arcLength = Math.PI * 1.15,
+  ruffleAmp = 0.1,
+  ruffleFreq = 6
+): THREE.BufferGeometry {
+  const widthSegments = 6;
+  const lengthSegments = 32;
+  const geo = new THREE.PlaneGeometry(width, 1, widthSegments, lengthSegments);
+  const posAttr = geo.attributes.position;
+
+  for (let i = 0; i < posAttr.count; i++) {
+    const x = posAttr.getX(i);
+    const y = posAttr.getY(i);
+    const u = x / (width / 2); // -1 to +1
+    const v = y + 0.5; // 0 to 1
+
+    const angle = (v - 0.5) * arcLength;
+    const baseR = radius;
+
+    // Ruffle displacements along edges and surface wave
+    const edgeRuffle = Math.sin(v * ruffleFreq * Math.PI * 2) * ruffleAmp * u;
+    const waveRuffle = Math.cos(v * ruffleFreq * Math.PI * 1.4) * ruffleAmp * 0.45;
+
+    const r = baseR + waveRuffle;
+    const px = Math.cos(angle) * r;
+    const py = Math.sin(angle) * r;
+    const pz = x + edgeRuffle;
+
+    posAttr.setXYZ(i, px, py, pz);
+  }
+
+  geo.computeVertexNormals();
+
+  return placed(geo, {
+    rotation: [phi, theta, roll],
+  });
+}
+
 export default function BathLoofah({
-  color = "#7ca982", // Pastel Matcha Mint
-  strapColor = "#95be9b",
+  color = "#688b72", // Soft Matcha Mint
+  strapColor = "#84a38d",
+  woodColor = "#c8a782",
+  cordColor = "#f2efe9",
 }: BathLoofahProps) {
   const parts = useParts(() => {
-    // Materials
+    // Materials with realistic translucency, roughness and named finishes for stage compatibility
     const meshMaterial = new THREE.MeshPhysicalMaterial({
       name: "paint",
       color: new THREE.Color(color),
-      roughness: 0.42,
-      metalness: 0.05,
-      clearcoat: 0.35,
-      clearcoatRoughness: 0.2,
-      transmission: 0.15, // Soft translucent mesh look
-      opacity: 0.95,
+      roughness: 0.36,
+      metalness: 0.02,
+      transmission: 0.22, // Soft nylon mesh translucency
+      opacity: 0.94,
       transparent: true,
+      clearcoat: 0.2,
+      clearcoatRoughness: 0.25,
       side: THREE.DoubleSide,
     });
 
     const strapMaterial = new THREE.MeshStandardMaterial({
       name: "trim",
       color: new THREE.Color(strapColor),
-      roughness: 0.55,
+      roughness: 0.65,
       metalness: 0.02,
       side: THREE.DoubleSide,
     });
 
+    const pipingMaterial = new THREE.MeshStandardMaterial({
+      name: "trim",
+      color: new THREE.Color(strapColor).getHSL({ h: 0, s: 0, l: 0 })
+        ? new THREE.Color(strapColor)
+        : new THREE.Color(strapColor),
+      roughness: 0.5,
+      metalness: 0.03,
+    });
+
     const woodMaterial = new THREE.MeshStandardMaterial({
       name: "plastic",
-      color: new THREE.Color("#c8a782"), // Wooden cinch toggle
-      roughness: 0.6,
-      metalness: 0.1,
+      color: new THREE.Color(woodColor),
+      roughness: 0.48,
+      metalness: 0.05,
     });
 
     const cordMaterial = new THREE.MeshStandardMaterial({
       name: "rubber",
-      color: new THREE.Color("#f2efe9"),
-      roughness: 0.8,
+      color: new THREE.Color(cordColor),
+      roughness: 0.82,
+      metalness: 0.0,
     });
 
-    // 1. Bath Ball Loofah Pouf Geometries (ruffled overlapping mesh layers)
-    const ruffleGeometries: THREE.BufferGeometry[] = [];
-    const ruffleCount = 20;
+    // 1. Build voluminous, fluffy ruffled mesh bath pouf (loofah ball center)
+    const ribbonGeometries: THREE.BufferGeometry[] = [];
 
-    for (let i = 0; i < ruffleCount; i++) {
-      const radius = 0.55 + (i % 3) * 0.05;
-      const tube = 0.22 + (i % 2) * 0.04;
-      const geo = new THREE.TorusGeometry(radius, tube, 16, 32);
+    // Inner core sphere for visual density
+    const coreGeo = new THREE.IcosahedronGeometry(0.38, 3);
+    const corePos = coreGeo.attributes.position;
+    for (let i = 0; i < corePos.count; i++) {
+      const vx = corePos.getX(i);
+      const vy = corePos.getY(i);
+      const vz = corePos.getZ(i);
+      const noise = 1 + Math.sin(vx * 10 + vy * 8) * 0.08;
+      corePos.setXYZ(i, vx * noise, vy * noise, vz * noise);
+    }
+    coreGeo.computeVertexNormals();
+    ribbonGeometries.push(coreGeo);
 
-      const phi = (i / ruffleCount) * Math.PI * 2;
-      const theta = ((i * 1.618) % 1) * Math.PI - Math.PI / 2;
-
-      const rotGeo = placed(geo, {
-        rotation: [phi + i * 0.4, theta + i * 0.7, i * 0.3],
-        scale: [1 + (i % 4) * 0.04, 1 + ((i + 1) % 3) * 0.05, 1],
-      });
-
-      ruffleGeometries.push(rotGeo);
+    // Inner ruffled ribbon layer (16 flounces)
+    const innerCount = 16;
+    for (let i = 0; i < innerCount; i++) {
+      const phi = (i / innerCount) * Math.PI * 2;
+      const theta = ((i * 1.618033) % 1) * Math.PI - Math.PI / 2;
+      const roll = i * 0.5;
+      const rib = createRuffledRibbon(0.44, phi, theta, roll, 0.28, Math.PI * 1.1, 0.08, 5);
+      ribbonGeometries.push(rib);
     }
 
-    const coreGeo = new THREE.IcosahedronGeometry(0.55, 3);
-    ruffleGeometries.push(coreGeo);
+    // Outer ruffled ribbon layer (26 flounces)
+    const outerCount = 26;
+    for (let i = 0; i < outerCount; i++) {
+      const phi = (i / outerCount) * Math.PI * 2 + 0.2;
+      const theta = ((i * 2.236) % 1) * Math.PI - Math.PI / 2;
+      const roll = i * 0.75 + 0.3;
+      const rib = createRuffledRibbon(0.62, phi, theta, roll, 0.38, Math.PI * 1.2, 0.13, 6.5);
+      ribbonGeometries.push(rib);
+    }
+
+    // Diagonal accent flounces (12 flounces)
+    const diagCount = 12;
+    for (let i = 0; i < diagCount; i++) {
+      const phi = (i / diagCount) * Math.PI * 2 + 0.7;
+      const theta = (i / diagCount) * Math.PI - Math.PI / 2;
+      const roll = Math.PI / 4 + i * 0.4;
+      const rib = createRuffledRibbon(0.54, phi, theta, roll, 0.34, Math.PI * 1.15, 0.1, 5.5);
+      ribbonGeometries.push(rib);
+    }
 
     const poufGeo = mergeGeometries(
-      ruffleGeometries.map((g) => (g.index ? g.toNonIndexed() : g))
+      ribbonGeometries.map((g) => (g.index ? g.toNonIndexed() : g))
     );
-    ruffleGeometries.forEach((g) => g.dispose());
+    ribbonGeometries.forEach((g) => g.dispose());
 
-    // 2. Long 2-in-1 Towel Strap (Back Scrubber Strip)
-    const curvePoints: THREE.Vector3[] = [];
-    const strapLength = 3.6;
-    const segments = 40;
-
-    for (let i = 0; i <= segments; i++) {
-      const t = i / segments;
-      const x = (t - 0.5) * strapLength;
-      const y = Math.sin(t * Math.PI * 2) * 0.15 - t * 0.1;
-      const z = Math.cos(t * Math.PI * 1.5) * 0.25;
-      curvePoints.push(new THREE.Vector3(x, y, z));
-    }
+    // 2. Extended Back Scrubber Towel Strap (S-curve path)
+    const curvePoints = [
+      new THREE.Vector3(-1.9, -0.32, 0.2),
+      new THREE.Vector3(-1.25, -0.12, -0.12),
+      new THREE.Vector3(-0.6, -0.04, -0.18),
+      new THREE.Vector3(0, 0, -0.12),
+      new THREE.Vector3(0.6, 0.04, -0.18),
+      new THREE.Vector3(1.25, 0.12, -0.12),
+      new THREE.Vector3(1.9, 0.32, 0.2),
+    ];
     const path = new THREE.CatmullRomCurve3(curvePoints);
 
+    // Contoured towel profile shape
     const strapShape = new THREE.Shape();
-    strapShape.moveTo(-0.02, -0.38);
-    strapShape.lineTo(0.02, -0.38);
-    strapShape.lineTo(0.02, 0.38);
-    strapShape.lineTo(-0.02, 0.38);
-    strapShape.closePath();
+    const w = 0.31;
+    const h = 0.025;
+    const r = 0.01;
+    strapShape.moveTo(-w + r, -h);
+    strapShape.lineTo(w - r, -h);
+    strapShape.quadraticCurveTo(w, -h, w, -h + r);
+    strapShape.lineTo(w, h - r);
+    strapShape.quadraticCurveTo(w, h, w - r, h);
+    strapShape.lineTo(-w + r, h);
+    strapShape.quadraticCurveTo(-w, h, -w, h - r);
+    strapShape.lineTo(-w, -h + r);
+    strapShape.quadraticCurveTo(-w, -h, -w + r, -h);
 
     const strapGeo = new THREE.ExtrudeGeometry(strapShape, {
-      steps: 60,
+      steps: 80,
       bevelEnabled: true,
-      bevelThickness: 0.01,
-      bevelSize: 0.01,
+      bevelThickness: 0.012,
+      bevelSize: 0.012,
+      bevelSegments: 3,
       extrudePath: path,
     });
 
-    // 3. End Loop Handles
-    const pLeft = curvePoints[0];
-    const handleLeftGeo = placed(new THREE.TorusGeometry(0.25, 0.04, 12, 24), {
-      position: [pLeft.x, pLeft.y, pLeft.z],
-      rotation: [0, Math.PI / 2, 0],
-    });
+    // Towel border piping along top and bottom edges
+    const topEdgePoints = curvePoints.map((p) => new THREE.Vector3(p.x, p.y + 0.3, p.z));
+    const bottomEdgePoints = curvePoints.map((p) => new THREE.Vector3(p.x, p.y - 0.3, p.z));
 
-    const pRight = curvePoints[curvePoints.length - 1];
-    const handleRightGeo = placed(new THREE.TorusGeometry(0.25, 0.04, 12, 24), {
-      position: [pRight.x, pRight.y, pRight.z],
-      rotation: [0, Math.PI / 2, 0],
-    });
+    const topPipingGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(topEdgePoints), 60, 0.022, 8, false);
+    const bottomPipingGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(bottomEdgePoints), 60, 0.022, 8, false);
 
-    const handlesGeo = mergeGeometries([handleLeftGeo, handleRightGeo]);
-    handleLeftGeo.dispose();
-    handleRightGeo.dispose();
-
-    // 4. Hanging cord and wooden cinch toggle
-    const cordCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, 0.5, 0),
-      new THREE.Vector3(0, 0.9, 0.1),
-      new THREE.Vector3(0, 1.2, 0),
+    const pipingGeo = mergeGeometries([
+      topPipingGeo.index ? topPipingGeo.toNonIndexed() : topPipingGeo,
+      bottomPipingGeo.index ? bottomPipingGeo.toNonIndexed() : bottomPipingGeo,
     ]);
-    const cordGeo = new THREE.TubeGeometry(cordCurve, 16, 0.025, 8, false);
+    topPipingGeo.dispose();
+    bottomPipingGeo.dispose();
 
-    const toggleGeo = placed(new THREE.CylinderGeometry(0.07, 0.07, 0.16, 16), {
-      position: [0, 0.95, 0.08],
+    // 3. Stitched Handle Cuffs & Woven End Loop Handles
+    const cuffLeft = placed(new THREE.BoxGeometry(0.12, 0.68, 0.08), {
+      position: [-1.9, -0.32, 0.2],
+      rotation: [0, 0, 0.3],
+    });
+    const cuffRight = placed(new THREE.BoxGeometry(0.12, 0.68, 0.08), {
+      position: [1.9, 0.32, 0.2],
+      rotation: [0, 0, 0.3],
+    });
+
+    const handleLeft = placed(new THREE.TorusGeometry(0.25, 0.038, 16, 32), {
+      position: [-2.12, -0.38, 0.2],
+      rotation: [0, Math.PI / 2, 0.3],
+    });
+    const handleRight = placed(new THREE.TorusGeometry(0.25, 0.038, 16, 32), {
+      position: [2.12, 0.38, 0.2],
+      rotation: [0, Math.PI / 2, 0.3],
+    });
+
+    const cuffsGeo = mergeGeometries([
+      cuffLeft.index ? cuffLeft.toNonIndexed() : cuffLeft,
+      cuffRight.index ? cuffRight.toNonIndexed() : cuffRight,
+    ]);
+    const handlesGeo = mergeGeometries([
+      handleLeft.index ? handleLeft.toNonIndexed() : handleLeft,
+      handleRight.index ? handleRight.toNonIndexed() : handleRight,
+    ]);
+    cuffLeft.dispose();
+    cuffRight.dispose();
+    handleLeft.dispose();
+    handleRight.dispose();
+
+    // 4. Hanging Braided Cord Loop & Turned Wooden Cinch Toggle
+    const cordPoints = [
+      new THREE.Vector3(0, 0.25, 0),
+      new THREE.Vector3(-0.06, 0.65, 0.08),
+      new THREE.Vector3(0, 1.18, 0.02),
+      new THREE.Vector3(0.06, 0.65, -0.04),
+      new THREE.Vector3(0, 0.25, 0),
+    ];
+    const cordPath = new THREE.CatmullRomCurve3(cordPoints);
+    const cordGeo = new THREE.TubeGeometry(cordPath, 32, 0.02, 10, true);
+
+    const toggleGeo = placed(new THREE.CylinderGeometry(0.075, 0.075, 0.18, 20), {
+      position: [0, 0.88, 0.04],
+      rotation: [0.1, 0, 0],
     });
 
     return {
       meshMaterial,
       strapMaterial,
+      pipingMaterial,
       woodMaterial,
       cordMaterial,
       poufGeo: poufGeo ?? new THREE.BufferGeometry(),
       strapGeo,
+      pipingGeo: pipingGeo ?? new THREE.BufferGeometry(),
+      cuffsGeo: cuffsGeo ?? new THREE.BufferGeometry(),
       handlesGeo: handlesGeo ?? new THREE.BufferGeometry(),
       cordGeo,
       toggleGeo,
     };
-  }, [color, strapColor]);
+  }, [color, strapColor, woodColor, cordColor]);
 
   return (
     <group name="bath-loofah-2in1">
-      {/* Main Ruffled Bath Ball Pouf */}
+      {/* Central Fluffy Bath Ball Loofah Pouf */}
       <group name="part-ball">
         <mesh geometry={parts.poufGeo} material={parts.meshMaterial} />
       </group>
@@ -158,14 +281,16 @@ export default function BathLoofah({
       {/* Extended 2-in-1 Towel Back Scrubber Strap */}
       <group name="part-towel">
         <mesh geometry={parts.strapGeo} material={parts.strapMaterial} />
+        <mesh geometry={parts.pipingGeo} material={parts.pipingMaterial} />
       </group>
 
-      {/* Handles at ends */}
+      {/* End Cuffs & Dual Woven Loop Handles */}
       <group name="part-handles">
+        <mesh geometry={parts.cuffsGeo} material={parts.strapMaterial} />
         <mesh geometry={parts.handlesGeo} material={parts.strapMaterial} />
       </group>
 
-      {/* Hanging Drawstring & Wooden Toggle */}
+      {/* Hanging Cord & Wooden Cinch Toggle */}
       <group name="part-cord">
         <mesh geometry={parts.cordGeo} material={parts.cordMaterial} />
         <mesh geometry={parts.toggleGeo} material={parts.woodMaterial} />
